@@ -1,745 +1,576 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deniz Roleplay | Resmi Web Sitesi</title>
-  <meta name="description" content="Deniz Roleplay resmi ERLC topluluk web sitesi." />
-  <style>
-    :root{
-      --bg-1:#061220;
-      --bg-2:#0a1c2f;
-      --bg-3:#0d2c47;
-      --primary:#21b7ff;
-      --primary-2:#82e2ff;
-      --white:#ffffff;
-      --soft:#cfeeff;
-      --muted:#8eb8cc;
-      --glass:rgba(255,255,255,0.08);
-      --border:rgba(255,255,255,0.15);
-      --shadow:0 20px 60px rgba(0,0,0,0.35);
-    }
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
-
-    html{
-      scroll-behavior:smooth;
-    }
-
-    body{
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--white);
-      background:
-        radial-gradient(circle at 20% 20%, rgba(33,183,255,.18), transparent 24%),
-        radial-gradient(circle at 80% 25%, rgba(130,226,255,.12), transparent 22%),
-        linear-gradient(135deg,var(--bg-1),var(--bg-2) 50%,var(--bg-3));
-      min-height:100vh;
-      overflow-x:hidden;
-    }
-
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
-
-    .container{
-      width:min(1200px, 92%);
-      margin:0 auto;
-      position:relative;
-      z-index:3;
-    }
-
-    /* NAVBAR */
-    .navbar{
-      position:sticky;
-      top:0;
-      z-index:20;
-      backdrop-filter: blur(10px);
-      background: rgba(4, 14, 26, 0.55);
-      border-bottom:1px solid rgba(255,255,255,0.06);
-    }
-
-    .nav-inner{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-      padding:18px 0;
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      font-weight:700;
-      letter-spacing:.4px;
-    }
-
-    .brand-logo{
-      width:42px;
-      height:42px;
-      border-radius:14px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:#05253b;
-      font-size:18px;
-      font-weight:900;
-      box-shadow: 0 0 24px rgba(33,183,255,.35);
-    }
-
-    .brand-text{
-      display:flex;
-      flex-direction:column;
-      line-height:1.1;
-    }
-
-    .brand-text span:first-child{
-      font-size:18px;
-    }
-
-    .brand-text span:last-child{
-      font-size:11px;
-      color:var(--soft);
-      opacity:.8;
-      letter-spacing:2px;
-      margin-top:2px;
-    }
-
-    .nav-links{
-      display:flex;
-      align-items:center;
-      gap:22px;
-      flex-wrap:wrap;
-    }
-
-    .nav-links a{
-      color:#d8f3ff;
-      font-size:14px;
-      transition:.25s ease;
-      opacity:.92;
-    }
-
-    .nav-links a:hover{
-      color:var(--primary-2);
-      transform:translateY(-1px);
-    }
-
-    .nav-actions{
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
-
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      border:none;
-      cursor:pointer;
-      border-radius:14px;
-      padding:14px 22px;
-      font-weight:700;
-      transition:.25s ease;
-      box-shadow: var(--shadow);
-    }
-
-    .btn-primary{
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color:#06253a;
-    }
-
-    .btn-primary:hover{
-      transform:translateY(-3px);
-      box-shadow: 0 18px 40px rgba(33,183,255,.22);
-    }
-
-    .btn-secondary{
-      background: rgba(255,255,255,0.06);
-      color: var(--white);
-      border:1px solid rgba(255,255,255,0.12);
-    }
-
-    .btn-secondary:hover{
-      transform:translateY(-3px);
-      background: rgba(255,255,255,0.10);
-    }
-
-    /* HERO */
-    .hero{
-      position:relative;
-      min-height: calc(100vh - 78px);
-      display:flex;
-      align-items:center;
-      padding:70px 0 130px;
-      overflow:hidden;
-    }
-
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap:40px;
-      align-items:center;
-    }
-
-    .eyebrow{
-      display:inline-block;
-      color:var(--primary-2);
-      font-size:13px;
-      font-weight:700;
-      letter-spacing:3px;
-      text-transform:uppercase;
-      margin-bottom:20px;
-    }
-
-    .hero h1{
-      font-size: clamp(42px, 6vw, 84px);
-      line-height:.98;
-      letter-spacing:-1.5px;
-      margin-bottom:18px;
-    }
-
-    .hero p{
-      font-size:18px;
-      color:var(--soft);
-      max-width:650px;
-      line-height:1.7;
-      margin-bottom:28px;
-    }
-
-    .hero-buttons{
-      display:flex;
-      gap:14px;
-      flex-wrap:wrap;
-      margin-bottom:26px;
-    }
-
-    .stats{
-      display:flex;
-      gap:14px;
-      flex-wrap:wrap;
-    }
-
-    .stat-badge{
-      padding:12px 16px;
-      border-radius:999px;
-      background: rgba(255,255,255,0.08);
-      border:1px solid rgba(255,255,255,0.10);
-      color:#eafaff;
-      font-size:14px;
-      backdrop-filter: blur(8px);
-    }
-
-    /* RIGHT PANEL */
-    .showcase-wrap{
-      position:relative;
-    }
-
-    .showcase-glow{
-      position:absolute;
-      inset:auto;
-      width:280px;
-      height:280px;
-      background: rgba(33,183,255,.22);
-      filter: blur(90px);
-      border-radius:50%;
-      top:-30px;
-      right:30px;
-      z-index:0;
-    }
-
-    .showcase-card{
-      position:relative;
-      z-index:2;
-      border-radius:28px;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
-      border:1px solid var(--border);
-      padding:18px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
-      overflow:hidden;
-    }
-
-    .showcase-topbar{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      margin-bottom:16px;
-      opacity:.8;
-    }
-
-    .dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:rgba(255,255,255,.35);
-    }
-
-    .showcase-screen{
-      border-radius:22px;
-      padding:24px;
-      min-height:420px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(33,183,255,.20), transparent 30%),
-        linear-gradient(180deg, rgba(8,25,40,.92), rgba(8,20,34,.98));
-      border:1px solid rgba(255,255,255,0.08);
-      position:relative;
-      overflow:hidden;
-    }
-
-    .mock-badge{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      background: rgba(255,255,255,0.08);
-      border:1px solid rgba(255,255,255,0.12);
-      border-radius:999px;
-      padding:10px 14px;
-      font-size:13px;
-      color:#dcf7ff;
-      margin-bottom:18px;
-    }
-
-    .mock-title{
-      font-size:36px;
-      line-height:1.05;
-      margin-bottom:10px;
-      max-width:320px;
-    }
-
-    .mock-text{
-      color:var(--muted);
-      line-height:1.6;
-      max-width:320px;
-      font-size:15px;
-    }
-
-    .mini-panel{
-      position:absolute;
-      right:20px;
-      bottom:20px;
-      width:220px;
-      border-radius:22px;
-      padding:18px;
-      background: rgba(4, 16, 28, 0.75);
-      border:1px solid rgba(255,255,255,0.10);
-      backdrop-filter: blur(12px);
-      box-shadow:0 12px 34px rgba(0,0,0,.35);
-    }
-
-    .mini-panel h3{
-      font-size:15px;
-      margin-bottom:10px;
-      color:#f5fdff;
-    }
-
-    .mini-panel p{
-      font-size:13px;
-      color:var(--muted);
-      line-height:1.55;
-      margin-bottom:14px;
-    }
-
-    .status{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      color:#cffff9;
-      font-size:13px;
-      font-weight:700;
-      margin-bottom:8px;
-    }
-
-    .status::before{
-      content:"";
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:#31ffb4;
-      box-shadow:0 0 16px #31ffb4;
-    }
-
-    .mock-logo-circle{
-      position:absolute;
-      right:-45px;
-      top:-45px;
-      width:170px;
-      height:170px;
-      border-radius:50%;
-      border:1px solid rgba(255,255,255,.08);
-      background: radial-gradient(circle at 30% 30%, rgba(33,183,255,.18), transparent 65%);
-    }
-
-    .mock-watermark{
-      position:absolute;
-      bottom:18px;
-      left:24px;
-      font-size:68px;
-      font-weight:900;
-      line-height:1;
-      letter-spacing:2px;
-      color:rgba(255,255,255,.03);
-      user-select:none;
-      pointer-events:none;
-    }
-
-    /* CARDS SECTION */
-    .info-section{
-      position:relative;
-      z-index:3;
-      padding:30px 0 100px;
-    }
-
-    .section-title{
-      text-align:center;
-      margin-bottom:38px;
-    }
-
-    .section-title span{
-      color:var(--primary-2);
-      font-size:13px;
-      font-weight:700;
-      letter-spacing:3px;
-      text-transform:uppercase;
-      display:block;
-      margin-bottom:10px;
-    }
-
-    .section-title h2{
-      font-size: clamp(28px, 4vw, 46px);
-      margin-bottom:10px;
-    }
-
-    .section-title p{
-      color:var(--muted);
-      max-width:700px;
-      margin:0 auto;
-      line-height:1.7;
-    }
-
-    .cards{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:24px;
-    }
-
-    .card{
-      background: rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.10);
-      border-radius:24px;
-      padding:28px;
-      backdrop-filter: blur(10px);
-      transition:.25s ease;
-      box-shadow: var(--shadow);
-    }
-
-    .card:hover{
-      transform:translateY(-6px);
-      border-color: rgba(130,226,255,.45);
-    }
-
-    .card-icon{
-      width:56px;
-      height:56px;
-      border-radius:18px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:24px;
-      margin-bottom:16px;
-      background: linear-gradient(135deg, rgba(33,183,255,.20), rgba(130,226,255,.08));
-      border:1px solid rgba(255,255,255,.08);
-    }
-
-    .card h3{
-      margin-bottom:10px;
-      font-size:22px;
-    }
-
-    .card p{
-      color:var(--muted);
-      line-height:1.7;
-      font-size:15px;
-    }
-
-    /* FOOTER */
-    footer{
-      border-top:1px solid rgba(255,255,255,0.08);
-      padding:28px 0 36px;
-      position:relative;
-      z-index:3;
-      background: rgba(0,0,0,0.10);
-    }
-
-    .footer-inner{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:18px;
-      flex-wrap:wrap;
-    }
-
-    .footer-inner p{
-      color:var(--muted);
-      font-size:14px;
-    }
-
-    /* WAVES */
-    .waves{
-      position:absolute;
-      left:0;
-      right:0;
-      bottom:-10px;
-      height:220px;
-      z-index:1;
-      pointer-events:none;
-      overflow:hidden;
-    }
-
-    .wave{
-      position:absolute;
-      left:-20%;
-      width:140%;
-      border-radius:43%;
-      opacity:.18;
-      filter: blur(0.5px);
-    }
-
-    .wave-1{
-      height:180px;
-      bottom:-45px;
-      background: rgba(130,226,255,0.24);
-      animation: waveMove 13s linear infinite;
-    }
-
-    .wave-2{
-      height:210px;
-      bottom:-75px;
-      background: rgba(33,183,255,0.18);
-      animation: waveMoveReverse 18s linear infinite;
-    }
-
-    .wave-3{
-      height:170px;
-      bottom:-95px;
-      background: rgba(255,255,255,0.10);
-      animation: waveMove 22s linear infinite;
-    }
-
-    @keyframes waveMove{
-      0%{ transform: translateX(0) translateY(0) rotate(0deg); }
-      50%{ transform: translateX(-3%) translateY(6px) rotate(1deg); }
-      100%{ transform: translateX(0) translateY(0) rotate(0deg); }
-    }
-
-    @keyframes waveMoveReverse{
-      0%{ transform: translateX(0) translateY(0) rotate(0deg); }
-      50%{ transform: translateX(3%) translateY(-6px) rotate(-1deg); }
-      100%{ transform: translateX(0) translateY(0) rotate(0deg); }
-    }
-
-    /* MOBILE */
-    @media (max-width: 1050px){
-      .hero-grid{
-        grid-template-columns:1fr;
-      }
-
-      .showcase-wrap{
-        max-width:700px;
-      }
-
-      .cards{
-        grid-template-columns:1fr;
-      }
-    }
-
-    @media (max-width: 860px){
-      .nav-inner{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-
-      .nav-links{
-        gap:14px;
-      }
-
-      .hero{
-        padding-top:45px;
-      }
-
-      .hero-buttons{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-
-      .btn{
-        width:100%;
-      }
-
-      .mini-panel{
-        position:relative;
-        width:100%;
-        right:auto;
-        bottom:auto;
-        margin-top:18px;
-      }
-
-      .showcase-screen{
-        min-height:auto;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce){
-      *{
-        animation:none !important;
-        transition:none !important;
-        scroll-behavior:auto !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deniz Roleplay</title>
+<link rel="icon" href="logo.png.png">
+<style>
+:root {
+    --blue: #0099df;
+    --light: #66dcff;
+    --dark: #030e1c;
+    --white: #ffffff;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background: var(--dark);
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(3, 14, 28, .65);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.nav-inner {
+    max-width: 1350px;
+    margin: auto;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.brand img {
+    width: 65px;
+    height: 50px;
+    object-fit: contain;
+}
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+nav a {
+    color: #afc0d1;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+nav a:hover {
+    color: var(--light);
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 27px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .3s;
+    cursor: pointer;
+}
+.primary {
+    background: linear-gradient(135deg,#0077c9,#00b8ef);
+    color: white;
+    box-shadow: 0 5px 30px #0099df30;
+}
+.primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 40px #0099df70;
+}
+.secondary {
+    border: 1px solid #ffffff30;
+    background: #ffffff06;
+}
+.secondary:hover {
+    background: #ffffff15;
+    border-color: var(--light);
+}
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 130px 6% 160px;
+    background:
+        radial-gradient(ellipse at 75% 45%,
+        #07578070,transparent 55%),
+        radial-gradient(ellipse at 15% 75%,
+        #004b8260,transparent 50%),
+        linear-gradient(150deg,#030a15,#071d30);
+}
+.hero-inner {
+    max-width: 1250px;
+    width: 100%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    z-index: 5;
+}
+.hero-content {
+    animation: intro 1.2s ease both;
+}
+.eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--light);
+    margin-bottom: 25px;
+}
+h1 {
+    font-size: clamp(45px,5vw,78px);
+    font-weight: 850;
+    letter-spacing: -3px;
+    line-height: 1.05;
+    margin-bottom: 25px;
+}
+h1 span {
+    color: var(--light);
+}
+.hero p {
+    font-size: 17px;
+    color: #b5c9d9;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 32px;
+}
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.logo-area {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: intro 1.6s ease both;
+}
+.main-logo {
+    width: 100%;
+    max-width: 650px;
+    filter: drop-shadow(0 0 35px #0099df40);
+    animation: floating 5s ease-in-out infinite;
+    position: relative;
+    z-index: 3;
+}
+.logo-glow {
+    position: absolute;
+    width: 75%;
+    aspect-ratio: 1;
+    background: #00aaff;
+    opacity: .12;
+    filter: blur(100px);
+    border-radius: 50%;
+}
+.ocean {
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    pointer-events: none;
+}
+.wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    animation: wave 16s linear infinite;
+}
+.wave svg {
+    width: 100%;
+    height: 100%;
+}
+.wave-two {
+    opacity: .6;
+    animation-duration: 23s;
+    animation-direction: reverse;
+    bottom: -15px;
+}
+.wave-three {
+    opacity: .5;
+    animation-duration: 32s;
+    bottom: -40px;
+}
+@keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+@keyframes floating {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+@keyframes intro {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.bird {
+    position: absolute;
+    top: 20%;
+    left: -70px;
+    color: white;
+    opacity: .45;
+    z-index: 2;
+    animation: fly 24s linear infinite;
+}
+.bird svg {
+    width: 42px;
+    height: 25px;
+    overflow: visible;
+}
+.wing-left {
+    transform-origin: 30px 20px;
+    animation: flap .9s ease-in-out infinite alternate;
+}
+.wing-right {
+    transform-origin: 30px 20px;
+    animation: flap .9s ease-in-out infinite alternate;
+}
+.bird:nth-child(2) {
+    top: 28%;
+    animation-delay: -8s;
+    animation-duration: 30s;
+    scale: .65;
+}
+.bird:nth-child(3) {
+    top: 15%;
+    animation-delay: -16s;
+    animation-duration: 27s;
+    scale: .8;
+}
+@keyframes fly {
+    from { transform: translateX(-80px) translateY(0); }
+    to { transform: translateX(115vw) translateY(-65px); }
+}
+@keyframes flap {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(.3); }
+}
+.scroll {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    z-index: 10;
+    color: #ffffff80;
+    font-size: 30px;
+    animation: floating 2s infinite;
+}
+.section {
+    max-width: 1200px;
+    padding: 100px 30px;
+    margin: auto;
+    scroll-margin-top: 80px;
+}
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+.section-heading h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+.section-heading p {
+    color: #90a8bc;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+.card {
+    padding: 32px;
+    background: #0b1d2e;
+    border: 1px solid #ffffff0d;
+    border-radius: 16px;
+    transition: .3s;
+}
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #0099df80;
+    box-shadow: 0 10px 40px #0099df15;
+}
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: var(--light);
+}
+.card p {
+    color: #9cb2c5;
+    line-height: 1.7;
+}
+footer {
+    border-top: 1px solid #ffffff10;
+    padding: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #8096a8;
+}
+dialog {
+    margin: auto;
+    max-width: 420px;
+    width: 90%;
+    background: #0b1d2e;
+    border: 1px solid #0099df60;
+    border-radius: 18px;
+    color: white;
+    padding: 30px;
+}
+dialog::backdrop {
+    background: #000000a0;
+    backdrop-filter: blur(8px);
+}
+dialog h2 {
+    margin-bottom: 15px;
+}
+dialog p {
+    color: #afc0d1;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+dialog button {
+    border: none;
+}
+@media(max-width: 900px) {
+    .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .buttons {
+        justify-content: center;
+    }
+    .main-logo {
+        max-width: 440px;
+    }
+    .nav-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+    .hero {
+        padding-top: 240px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#anasayfa" class="brand">
-        <div class="brand-logo">D</div>
-        <div class="brand-text">
-          <span>Deniz Roleplay</span>
-          <span>ERLC COMMUNITY</span>
-        </div>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#anasayfa">Ana Sayfa</a>
-        <a href="#kurallar">Kurallar</a>
-        <a href="#rehber">Rehber</a>
-        <a href="#hakkimizda">Hakkımızda</a>
-        <a href="#iletisim">İletişim</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="#" class="btn btn-secondary">Discord</a>
-        <a href="#" class="btn btn-primary">Sunucuya Katıl</a>
-      </div>
+<header class="navbar">
+    <div class="nav-inner">
+        <a class="brand" href="#anasayfa">
+            <img src="logo.png.png" alt="Deniz Roleplay">
+            DENİZ ROLEPLAY
+        </a>
+        <nav>
+            <a href="#anasayfa">Ana Sayfa</a>
+            <a href="#kurallar">Sunucu Kuralları</a>
+            <a href="#rehber">Karakter Rehberi</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+        <a href="#katil" class="btn primary" onclick="showJoin(event)">
+            Sunucuya Katıl
+        </a>
     </div>
-  </header>
+</header>
 
-  <main class="hero" id="anasayfa">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <span class="eyebrow">EMERGENCY RESPONSE • LIBERTY COUNTY</span>
-        <h1>Deniz Roleplay</h1>
-        <p>
-          Gerçekçi rol deneyimi, güçlü yönetim yapısı ve kaliteli topluluk anlayışıyla
-          Deniz Roleplay dünyasına hoş geldin. Profesyonel ERLC deneyimini birlikte yaşayalım.
-        </p>
+<section class="hero" id="anasayfa">
 
-        <div class="hero-buttons">
-          <a href="#" class="btn btn-primary">🚓 Sunucuya Katıl</a>
-          <a href="#" class="btn btn-secondary">💬 Discord Topluluğu</a>
-        </div>
+    <div class="bird">
+        <svg viewBox="0 0 60 35">
+            <path class="wing-left"
+            d="M30 20 Q15 2 0 12 Q16 9 30 25"
+            fill="currentColor"/>
+            <path class="wing-right"
+            d="M30 20 Q45 2 60 12 Q44 9 30 25"
+            fill="currentColor"/>
+        </svg>
+    </div>
 
-        <div class="stats">
-          <div class="stat-badge">🌊 Deniz mavisi temalı özel arayüz</div>
-          <div class="stat-badge">🛡️ Kaliteli ve düzenli roleplay</div>
-          <div class="stat-badge">👥 Aktif topluluk sistemi</div>
-        </div>
-      </div>
+    <div class="bird">
+        <svg viewBox="0 0 60 35">
+            <path class="wing-left"
+            d="M30 20 Q15 2 0 12 Q16 9 30 25"
+            fill="currentColor"/>
+            <path class="wing-right"
+            d="M30 20 Q45 2 60 12 Q44 9 30 25"
+            fill="currentColor"/>
+        </svg>
+    </div>
 
-      <div class="showcase-wrap">
-        <div class="showcase-glow"></div>
+    <div class="bird">
+        <svg viewBox="0 0 60 35">
+            <path class="wing-left"
+            d="M30 20 Q15 2 0 12 Q16 9 30 25"
+            fill="currentColor"/>
+            <path class="wing-right"
+            d="M30 20 Q45 2 60 12 Q44 9 30 25"
+            fill="currentColor"/>
+        </svg>
+    </div>
 
-        <div class="showcase-card">
-          <div class="showcase-topbar">
-            <div class="dot"></div>
-            <div class="dot"></div>
-            <div class="dot"></div>
-          </div>
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="eyebrow">DENİZ ROLEPLAY</div>
 
-          <div class="showcase-screen">
-            <div class="mock-logo-circle"></div>
-            <div class="mock-badge">🌊 denizroleplay.com • yakında</div>
-            <h2 class="mock-title">Türkiye'nin dikkat çeken ERLC topluluğu</h2>
-            <p class="mock-text">
-              Bu alanı daha sonra logo, ERLC ekran görüntüsü, Roblox karakter görseli
-              ve canlı sunucu bilgileriyle dolduracağız.
+            <h1>
+                Gerçekçiliğin<br>
+                ötesinde bir<br>
+                <span>deneyim.</span>
+            </h1>
+
+            <p>
+                Her karakterin bir hikâyesi,
+                her hikâyenin bir başlangıcı vardır.
+                Deniz Roleplay dünyasına hoş geldin.
             </p>
 
-            <div class="mini-panel">
-              <div class="status">Sunucu Aktif</div>
-              <h3>Topluluğa Katıl</h3>
-              <p>
-                Discord bağlantısı, sunucu paneli ve başvuru sistemi bu kutuya eklenebilir.
-              </p>
-              <a href="#" class="btn btn-primary" style="width:100%;">Katılım Paneli</a>
+            <div class="buttons">
+                <a href="#katil" class="btn primary"
+                onclick="showJoin(event)">
+                    Hemen Katıl
+                </a>
+
+                <a href="#katil" class="btn secondary"
+                onclick="showJoin(event)">
+                    Discord Topluluğu
+                </a>
             </div>
-
-            <div class="mock-watermark">DENİZ</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="waves">
-      <div class="wave wave-1"></div>
-      <div class="wave wave-2"></div>
-      <div class="wave wave-3"></div>
-    </div>
-  </main>
-
-  <section class="info-section">
-    <div class="container">
-      <div class="section-title">
-        <span>TOPLULUK</span>
-        <h2>Deniz Roleplay Seni Bekliyor</h2>
-        <p>
-          Sunucumuzun en önemli bölümlerini tek bakışta görebileceğin modern
-          ve profesyonel bir giriş alanı hazırladım.
-        </p>
-      </div>
-
-      <div class="cards">
-        <div class="card" id="kurallar">
-          <div class="card-icon">📘</div>
-          <h3>Sunucu Kuralları</h3>
-          <p>
-            Adil, temiz ve keyifli roleplay ortamı için belirlenmiş kuralları burada yayınlayabiliriz.
-          </p>
         </div>
 
-        <div class="card" id="rehber">
-          <div class="card-icon">🧭</div>
-          <h3>Karakter Rehberi</h3>
-          <p>
-            Yeni oyuncular için karakter oluşturma, rol yapma mantığı ve sunucu düzeni anlatılabilir.
-          </p>
+        <div class="logo-area">
+            <div class="logo-glow"></div>
+            <img class="main-logo"
+            src="logo.png.png"
+            alt="Deniz Roleplay">
+        </div>
+    </div>
+
+    <div class="ocean">
+        <div class="wave">
+            <svg viewBox="0 0 2880 200"
+            preserveAspectRatio="none">
+                <path fill="#0099df" opacity=".15"
+                d="M0 90 Q360 10 720 90 T1440 90
+                T2160 90 T2880 90 V200 H0 Z"/>
+            </svg>
         </div>
 
-        <div class="card" id="hakkimizda">
-          <div class="card-icon">⚓</div>
-          <h3>Hakkımızda</h3>
-          <p>
-            Deniz Roleplay’in amacı, yönetim yapısı, vizyonu ve topluluğa sunduğu kalite burada yer alabilir.
-          </p>
+        <div class="wave wave-two">
+            <svg viewBox="0 0 2880 200"
+            preserveAspectRatio="none">
+                <path fill="#25c5ff" opacity=".2"
+                d="M0 120 Q360 30 720 120 T1440 120
+                T2160 120 T2880 120 V200 H0 Z"/>
+            </svg>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <footer id="iletisim">
-    <div class="container footer-inner">
-      <p>© 2026 Deniz Roleplay. Tüm hakları saklıdır.</p>
-      <p>Discord • Panel • İletişim • Başvurular</p>
+        <div class="wave wave-three">
+            <svg viewBox="0 0 2880 200"
+            preserveAspectRatio="none">
+                <path fill="#d1f5ff" opacity=".18"
+                d="M0 130 Q360 60 720 130 T1440 130
+                T2160 130 T2880 130 V200 H0 Z"/>
+            </svg>
+        </div>
     </div>
-  </footer>
+
+    <a class="scroll" href="#hakkimizda"
+    aria-label="Aşağı kaydır">⌄</a>
+</section>
+
+<section class="section" id="hakkimizda">
+
+    <div class="section-heading">
+        <h2>Deniz Roleplay</h2>
+        <p>Hikâyenin bir parçası ol.</p>
+    </div>
+
+    <div class="cards">
+        <article class="card" id="kurallar">
+            <h3>Sunucu Kuralları</h3>
+            <p>Sunucu kurallarımız yakında yayınlanacaktır.</p>
+        </article>
+
+        <article class="card" id="rehber">
+            <h3>Karakter Rehberi</h3>
+            <p>Kendi karakterini oluştur ve hikâyene yön ver.</p>
+        </article>
+
+        <article class="card">
+            <h3>Topluluğumuz</h3>
+            <p>Saygı, gerçekçilik ve kaliteli roleplay anlayışı.</p>
+        </article>
+    </div>
+
+</section>
+
+<footer id="iletisim">
+    © 2026 Deniz Roleplay. Tüm hakları saklıdır.
+</footer>
+
+<dialog id="joinDialog">
+    <h2>Deniz Roleplay</h2>
+    <p>Katılım ve Discord bağlantılarımız yakında yayınlanacaktır.</p>
+    <button class="btn primary"
+    onclick="document.getElementById('joinDialog').close()">
+        Kapat
+    </button>
+</dialog>
+
+<script>
+function showJoin(event) {
+    event.preventDefault();
+    document.getElementById("joinDialog").showModal();
+}
+</script>
 
 </body>
 </html>
